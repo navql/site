@@ -18,6 +18,8 @@ BIN_DIR="$HOME/.local/bin"
 DESKTOP_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 ICON_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps"
 APPIMAGE="$APP_DIR/NavQL.AppImage"
+# Named after the app's id, so the dock groups its window under this entry. NavQL 0.4's was navql.desktop.
+DESKTOP=com.navql.desktop.desktop
 API="https://api.github.com/repos/navql/releases/releases/latest"
 
 say() { printf '%s\n' "$*"; }
@@ -34,10 +36,10 @@ fetch() { # fetch URL [FILE]: prints to stdout, or saves to FILE
 }
 
 uninstall() {
-  rm -f "$APPIMAGE" "$BIN_DIR/navql" "$DESKTOP_DIR/navql.desktop" "$ICON_DIR/navql.svg"
+  rm -f "$APPIMAGE" "$BIN_DIR/navql" "$DESKTOP_DIR/$DESKTOP" "$DESKTOP_DIR/navql.desktop" "$ICON_DIR/navql.svg"
   rmdir "$APP_DIR" 2>/dev/null || true
   command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$DESKTOP_DIR" 2>/dev/null || true
-  say "NavQL uninstalled. Your connections and settings are still in ~/.config/NavQL (delete that folder to remove them)."
+  say "NavQL uninstalled. Your connections and settings are still in ${XDG_DATA_HOME:-$HOME/.local/share}/com.navql.desktop (and NavQL 0.4's in ~/.config/NavQL): delete those folders to remove them."
 }
 
 case "${1:-}" in
@@ -71,7 +73,8 @@ mv -f "$tmp" "$APPIMAGE"
 ln -sf "$APPIMAGE" "$BIN_DIR/navql"
 
 fetch "https://navql.com/assets/navql-icone.svg" "$ICON_DIR/navql.svg" 2>/dev/null || true
-cat > "$DESKTOP_DIR/navql.desktop" <<EOF
+rm -f "$DESKTOP_DIR/navql.desktop" # NavQL 0.4's entry: this one takes its place
+cat > "$DESKTOP_DIR/$DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
 Name=NavQL
@@ -80,10 +83,14 @@ Exec="$APPIMAGE" %U
 Icon=navql
 Terminal=false
 Categories=Development;Database;
-StartupWMClass=NavQL
+StartupWMClass=com.navql.desktop
 EOF
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$DESKTOP_DIR" 2>/dev/null || true
 
+if command -v dpkg-query >/dev/null 2>&1 && dpkg-query -W -f='${Status}' navql 2>/dev/null | grep -q 'install ok'; then
+  say ""
+  say "NavQL 0.4 is also installed as a system package (.deb): remove it with  sudo apt remove navql"
+fi
 say ""
 say "NavQL $version is installed: open it from the applications menu, or run: navql"
 case ":$PATH:" in

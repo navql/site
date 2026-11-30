@@ -261,7 +261,7 @@ DATABASES = [
          ],
          notyet=['Backups (use your usual SQL Server tools for now)', 'Cancelling a single query from the Activity tab: on SQL Server you end the session'],
          faq=[('Can I use SQL Server on a Mac with NavQL?',
-               'Yes. NavQL runs natively on macOS (Apple Silicon) and connects to SQL Server over the network, so you do not need '
+               'Yes. NavQL runs natively on macOS (Apple Silicon and Intel) and connects to SQL Server over the network, so you do not need '
                'Windows or a virtual machine to browse and query it.'),
               ('Does NavQL back up SQL Server?',
                'Not yet. Backups cover PostgreSQL, MySQL, MariaDB, MongoDB and SQLite.'),
@@ -591,7 +591,7 @@ ALTS = [
          lead='TablePlus is a polished, native database client. NavQL was inspired by it and follows a similar workflow, '
               'but it is free without limits and adds tools for following data and watching the server.',
          rows=[('Price model', 'Free for personal and commercial work', 'Paid license; the free trial is limited to 2 open tabs, 2 windows and 2 advanced filters at a time (per its pricing page)'),
-               ('Platforms', 'macOS (Apple Silicon), Windows, Linux', 'macOS, Windows, Linux, iPhone and iPad'),
+               ('Platforms', 'macOS (Apple Silicon and Intel), Windows, Linux', 'macOS, Windows, Linux, iPhone and iPad'),
                ('Related rows as a tree', 'Yes, following foreign keys in both directions', 'Not listed on its website'),
                ('Visual query builder', 'Yes', 'Not listed on its website'),
                ('Server activity, top queries, health', 'Yes, in an Activity tab', 'Not listed on its website'),
@@ -674,7 +674,7 @@ ALTS = [
          lead='Navicat is a commercial suite with data modeling, synchronization and many database products. NavQL is a free '
               'client that covers the daily work, with server monitoring built in.',
          rows=[('Price model', 'Free for personal and commercial work, every feature', 'Commercial with a free trial; Navicat Premium Lite is a free version with basic features (per its website)'),
-               ('Platforms', 'macOS (Apple Silicon), Windows, Linux', 'Windows, macOS, Linux'),
+               ('Platforms', 'macOS (Apple Silicon and Intel), Windows, Linux', 'Windows, macOS, Linux'),
                ('Related rows as a tree', 'Yes, following foreign keys in both directions', 'Not listed on its website'),
                ('Server monitoring', 'Built in: sessions, top queries, health, settings', 'Navicat Monitor, a separate product'),
                ('Data modeling', 'Diagram of an existing database', 'Navicat Data Modeler, a separate product'),
@@ -689,7 +689,7 @@ ALTS = [
               'the database itself: sessions and locks, cancelling queries, top queries, backups and real read-only '
               'connections, free without connection or tab limits.',
          rows=[('Price model', 'Free for personal and commercial work, no limits', 'Free plan limited to 2 connections, 3 open tabs, 5 saved queries and 1 device; paid plans remove limits (per its pricing page)'),
-               ('Platforms', 'macOS (Apple Silicon), Windows, Linux', 'macOS, Windows, Linux'),
+               ('Platforms', 'macOS (Apple Silicon and Intel), Windows, Linux', 'macOS, Windows, Linux'),
                ('Active sessions and who blocks whom', 'Yes, in the Activity tab, on every database except SQLite', '“View active connections” is on its roadmap under Deeper Database Management, at 0%'),
                ('Cancel a running query or end a session', 'Yes: pg_cancel_backend / pg_terminate_backend, KILL QUERY / KILL, CANCEL QUERIES on CockroachDB', '“Cancel a running query” is on its roadmap under Deeper Database Management, at 0%'),
                ('Top queries from server statistics', 'Yes: pg_stat_statements, performance_schema, TiDB statements_summary, SQL Server plan cache', 'Not listed on its website (it lists a history of the queries you ran)'),
@@ -864,7 +864,7 @@ def cta(name=None):
     <div class="wrap">
       <img class="icon" src="/assets/navql-icone.svg" alt="" width="64" height="64">
       <h2 id="cta-title">{what} in NavQL.</h2>
-      <p class="sub">Free for macOS (Apple Silicon), Windows and Linux. Installers and terminal commands are on the download page.</p>
+      <p class="sub">Free for macOS (Apple Silicon and Intel), Windows and Linux. Installers and terminal commands are on the download page.</p>
       <div class="actions"><a class="btn btn-primary" href="/#download">Download NavQL</a><a class="btn btn-secondary" href="/#demo">Watch the demo</a></div>
     </div>
   </section>
@@ -922,7 +922,7 @@ def db_page(d):
         <h1 id="hero-title">{d["h1"]}</h1>
         <p class="lead">{d["lead"]}</p>
         <div class="actions"><a class="btn btn-primary" href="/#download">Download NavQL</a><a class="btn btn-secondary" href="#features">What it does</a></div>
-        <p class="platform-line">Free · macOS (Apple Silicon) · Windows · Linux</p>
+        <p class="platform-line">Free · macOS (Apple Silicon and Intel) · Windows · Linux</p>
       </div>
       <div>{shot(d["shot"])}<p class="shot-caption">{caption(d["shot"], d["name"])}</p></div>
     </div>
@@ -986,7 +986,7 @@ def alt_page(a):
         <h1 id="hero-title">NavQL vs {esc(a["name"])}<span class="hl">.</span></h1>
         <p class="lead">{esc(a["lead"])}</p>
         <div class="actions"><a class="btn btn-primary" href="/#download">Download NavQL</a><a class="btn btn-secondary" href="#compare">See the comparison</a></div>
-        <p class="platform-line">Free · macOS (Apple Silicon) · Windows · Linux</p>
+        <p class="platform-line">Free · macOS (Apple Silicon and Intel) · Windows · Linux</p>
       </div>
       <div>{shot(a["shot"])}<p class="shot-caption">{caption(a["shot"])}</p></div>
     </div>

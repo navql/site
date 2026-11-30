@@ -32,7 +32,7 @@ if ($Uninstall) {
   if (-not $app) { Write-Host 'NavQL is not installed.'; return }
   $exe, $arguments = Split-Command $app.UninstallString
   Start-Process -FilePath $exe -ArgumentList (($arguments, '/S') -join ' ').Trim() -Wait
-  Write-Host 'NavQL uninstalled. Your connections and settings are still in' (Join-Path $env:APPDATA 'NavQL') '(delete that folder to remove them).'
+  Write-Host 'NavQL uninstalled. Your connections and settings are still in' (Join-Path $env:APPDATA 'navql.com\NavQL') "(and NavQL 0.4's in $(Join-Path $env:APPDATA 'NavQL')): delete those folders to remove them."
   return
 }
 
