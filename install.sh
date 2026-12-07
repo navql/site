@@ -68,7 +68,7 @@ install_mac() {
 
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
-  say "Downloading NavQL $version…"
+  say "Downloading NavQL ${version}…"
   curl -fL --progress-bar -o "$tmp/$zip" "$url"
   curl -fsSL -o "$tmp/SHA256SUMS.txt" "${url%/*}/SHA256SUMS.txt" || fail "could not download the release's SHA256SUMS.txt"
   want=$(awk -v f="$zip" '$2 == f { print $1 }' "$tmp/SHA256SUMS.txt")
@@ -128,7 +128,7 @@ version=$(printf '%s' "$url" | sed 's/.*NavQL-\(.*\)-x86_64\.AppImage/\1/')
 mkdir -p "$APP_DIR" "$BIN_DIR" "$DESKTOP_DIR" "$ICON_DIR"
 tmp="$APPIMAGE.download"
 trap 'rm -f "$tmp"' EXIT
-say "Downloading NavQL $version…"
+say "Downloading NavQL ${version}…"
 fetch "$url" "$tmp"
 chmod 755 "$tmp"
 mv -f "$tmp" "$APPIMAGE"
