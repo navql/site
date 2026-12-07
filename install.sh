@@ -1,11 +1,15 @@
 #!/bin/sh
-# NavQL installer for Linux (x64).
+# NavQL installer for macOS and Linux (x64).
 #
 #   curl -fsSL https://navql.com/install.sh | sh
 #
-# Installs the latest NavQL AppImage for the current user (no sudo): the app in
+# macOS: installs the latest NavQL.app in /Applications (in ~/Applications when /Applications is not
+# writable), no sudo. The download is checked against the release's SHA256SUMS.txt and the app's code
+# signature (NavQL's team) before it replaces anything. A file curl downloads carries no quarantine, so
+# macOS opens the app without the "Apple could not verify" prompt that a .dmg from the browser gets.
+# Linux: installs the latest NavQL AppImage for the current user (no sudo): the app in
 # ~/.local/share/navql, a `navql` command in ~/.local/bin and an entry in the applications menu.
-# The AppImage updates itself afterwards. Run it again to reinstall; uninstall with
+# The app updates itself afterwards. Run it again to reinstall; uninstall with
 #
 #   curl -fsSL https://navql.com/install.sh | sh -s -- --uninstall
 #
@@ -35,6 +39,65 @@ fetch() { # fetch URL [FILE]: prints to stdout, or saves to FILE
   fi
 }
 
+# NavQL's Apple team: the signature every NavQL.app carries. Change it with the signing certificate.
+MAC_TEAM=4QWYXQML56
+
+mac_app_path() { # where NavQL.app is installed, or where it goes
+  for d in /Applications "$HOME/Applications"; do
+    [ -d "$d/NavQL.app" ] && { printf '%s\n' "$d/NavQL.app"; return; }
+  done
+  if [ -w /Applications ]; then printf '%s\n' /Applications/NavQL.app; else printf '%s\n' "$HOME/Applications/NavQL.app"; fi
+}
+
+uninstall_mac() {
+  app=$(mac_app_path)
+  [ -d "$app" ] && rm -rf "$app"
+  say "NavQL uninstalled. Your connections and settings are still in ~/Library/Application Support/com.navql.desktop (and NavQL 0.4's in ~/Library/Application Support/NavQL): delete those folders to remove them."
+}
+
+install_mac() {
+  major=$(sw_vers -productVersion | cut -d. -f1)
+  [ "$major" -ge 12 ] || fail "NavQL needs macOS 12 (Monterey) or later; this Mac has $(sw_vers -productVersion)"
+  command -v curl >/dev/null 2>&1 || fail "curl is needed"
+
+  say "Finding the latest NavQL…"
+  url=$(curl -fsSL "$API" | grep -o '"browser_download_url": *"[^"]*-mac\.zip"' | head -n 1 | sed 's/.*"\(https:[^"]*\)"/\1/')
+  [ -n "$url" ] || fail "could not find the macOS app in the latest release (https://github.com/navql/releases/releases)"
+  zip=${url##*/}
+  version=$(printf '%s' "$zip" | sed 's/^NavQL-\(.*\)-mac\.zip$/\1/')
+
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  say "Downloading NavQL $version…"
+  curl -fL --progress-bar -o "$tmp/$zip" "$url"
+  curl -fsSL -o "$tmp/SHA256SUMS.txt" "${url%/*}/SHA256SUMS.txt" || fail "could not download the release's SHA256SUMS.txt"
+  want=$(awk -v f="$zip" '$2 == f { print $1 }' "$tmp/SHA256SUMS.txt")
+  got=$(shasum -a 256 "$tmp/$zip" | cut -d' ' -f1)
+  [ -n "$want" ] && [ "$want" = "$got" ] || fail "the download does not match the release's checksum: nothing was installed"
+
+  ditto -x -k "$tmp/$zip" "$tmp/app"
+  new="$tmp/app/NavQL.app"
+  [ -d "$new" ] || fail "the download has no NavQL.app: nothing was installed"
+  codesign --verify --deep --strict "$new" 2>/dev/null || fail "NavQL.app's code signature is not valid: nothing was installed"
+  team=$(codesign -dv "$new" 2>&1 | sed -n 's/^TeamIdentifier=//p')
+  [ "$team" = "$MAC_TEAM" ] || fail "NavQL.app is not signed by NavQL (team ${team:-none}): nothing was installed"
+
+  app=$(mac_app_path)
+  if pgrep -xq NavQL; then
+    say "NavQL is open: quit it to finish the installation…"
+    while pgrep -xq NavQL; do sleep 1; done
+  fi
+  mkdir -p "${app%/*}"
+  rm -rf "$app"
+  ditto "$new" "$app"
+  xattr -dr com.apple.quarantine "$app" 2>/dev/null || true # an earlier copy downloaded in the browser
+
+  say ""
+  say "NavQL $version is installed in ${app%/*}: open it from Launchpad or Spotlight, or run: open -a NavQL"
+  say ""
+  say "By installing NavQL you agree to its Terms of Use (https://navql.com/terms.html) and Privacy Policy (https://navql.com/privacy.html)."
+}
+
 uninstall() {
   rm -f "$APPIMAGE" "$BIN_DIR/navql" "$DESKTOP_DIR/$DESKTOP" "$DESKTOP_DIR/navql.desktop" "$ICON_DIR/navql.svg"
   rmdir "$APP_DIR" 2>/dev/null || true
@@ -43,15 +106,14 @@ uninstall() {
 }
 
 case "${1:-}" in
-  --uninstall) uninstall; exit 0 ;;
-  "") ;;
+  --uninstall | "") ;;
   *) fail "unknown option: $1 (the only option is --uninstall)" ;;
 esac
 
 case "$(uname -s)" in
-  Linux) ;;
-  Darwin) fail "this script is for Linux. On macOS: brew install --cask navql/tap/navql (or download from https://navql.com)" ;;
-  *) fail "this script is for Linux. Downloads for other systems: https://navql.com" ;;
+  Linux) [ "${1:-}" = --uninstall ] && { uninstall; exit 0; } ;;
+  Darwin) if [ "${1:-}" = --uninstall ]; then uninstall_mac; else install_mac; fi; exit 0 ;;
+  *) fail "this script is for macOS and Linux. On Windows, in PowerShell: irm https://navql.com/install.ps1 | iex (or download from https://navql.com)" ;;
 esac
 case "$(uname -m)" in
   x86_64 | amd64) ;;

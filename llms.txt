@@ -15,7 +15,7 @@ Facts below are current as of version 0.9.0 (November 2026). Website: https://na
 
 ## Install
 
-- macOS: `brew install --cask navql/tap/navql`
+- macOS: `curl -fsSL https://navql.com/install.sh | sh` (or Homebrew: `brew install --cask navql/tap/navql`)
 - Windows (PowerShell): `irm https://navql.com/install.ps1 | iex`
 - Linux: `curl -fsSL https://navql.com/install.sh | sh`
 - Or download an installer from https://navql.com/#download (accepting the Terms of Use and Privacy Policy).
