@@ -8,8 +8,8 @@ Facts below are current as of version 0.9.8 (December 2026). Website: https://na
 
 - Price: free of charge, personal and commercial use. No paid tier, no trial limits.
 - License: proprietary freeware (closed source). Installers are published at https://github.com/navql/releases
-- Platforms: macOS on Apple Silicon and Intel (.dmg), Windows 10 and 11 (.exe installer), Linux x64 (AppImage that updates itself).
-- Updates: the app checks for new versions on its own, downloads them in the background and installs them on restart.
+- Platforms: macOS on Apple Silicon and Intel (.dmg), Windows 10 and 11 (Microsoft Store or .exe installer), Linux x64 (AppImage that updates itself).
+- Updates: the app checks for new versions on its own, downloads them in the background and installs them on restart. The Microsoft Store version is updated by the Store.
 - Privacy: connections, passwords and SSH keys stay on the user's computer, encrypted with a key protected by the operating system. NavQL connects directly from the computer to the databases. Anonymous usage statistics can be turned off in the app.
 - Built with Flutter and Go.
 
@@ -17,6 +17,7 @@ Facts below are current as of version 0.9.8 (December 2026). Website: https://na
 
 - macOS: `curl -fsSL https://navql.com/install.sh | sh` (or Homebrew: `brew install --cask navql/tap/navql`)
 - Windows (PowerShell): `irm https://navql.com/install.ps1 | iex`
+- Windows (Microsoft Store): https://apps.microsoft.com/detail/9NC19TG1F4X4
 - Linux: `curl -fsSL https://navql.com/install.sh | sh`
 - Or download an installer from https://navql.com/#download (accepting the Terms of Use and Privacy Policy).
 - The terminal installers install for the current user, without administrator rights.
