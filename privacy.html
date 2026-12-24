@@ -30,10 +30,10 @@
     <h1>Privacy Policy</h1>
     <p class="updated">Last updated: December 24, 2026</p>
 
-    <p class="lead">NavQL is a database client that runs on your computer. Your connections and passwords stay there, and so do your queries and data, unless you use the optional AI assistant. This page lists everything the app and this website send over the internet.</p>
+    <p class="lead">NavQL is a database client that runs on your computer. Your connections and passwords stay there, and so do your queries and data, unless you use the optional AI assistant or let an assistant such as Claude Code or Codex use a connection. This page lists everything the app and this website send over the internet.</p>
 
     <h2 id="data">Your databases and connections</h2>
-    <p>Saved connections, passwords, SSH keys, saved queries and history are stored only on your computer, in the app's data folder. Passwords and keys are encrypted with a key protected by your operating system (Keychain on macOS). NavQL connects directly from your computer to the databases you configure. None of this is ever sent to us. The optional <a href="#ai">AI assistant</a> can send some of it to the AI provider you choose, as described below.</p>
+    <p>Saved connections, passwords, SSH keys, saved queries and history are stored only on your computer, in the app's data folder. Passwords and keys are encrypted with a key protected by your operating system (Keychain on macOS). NavQL connects directly from your computer to the databases you configure. None of this is ever sent to us. The optional <a href="#ai">AI assistant</a> can send some of it to the AI provider you choose, and <a href="#assistants">Claude Code and Codex</a> can read the connections you allow, as described below.</p>
 
     <h2 id="usage">Anonymous usage statistics</h2>
     <p>To know how many people use NavQL, the desktop app sends a few anonymous events to <a href="https://aptabase.com">Aptabase</a>, a privacy-focused analytics service (servers in the United States):</p>
@@ -60,6 +60,17 @@
     </ul>
     <p>When you ask it to fix a query that failed, it also sends the database's error message. When you ask it to review the server's settings, it sends those settings, the server version and load figures such as the number of connections. Queries and error messages can contain values from your data, if you typed them or the database included them.</p>
     <p>With Ollama, requests go to the address you set, which is your own computer unless you change it. With the other providers, they are covered by your agreement with the provider and its privacy policy: <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://policies.google.com/privacy">Google</a>, <a href="https://openai.com/policies/privacy-policy/">OpenAI</a> or <a href="https://openrouter.ai/privacy">OpenRouter</a>. OpenRouter passes requests on to the company that runs the model you pick.</p>
+
+    <h2 id="assistants">Claude Code and Codex (optional)</h2>
+    <p>On macOS, you can let Claude Code and Codex use your PostgreSQL, MySQL and MariaDB connections through NavQL (over MCP). It is off for every connection until you turn it on, and it works only while NavQL is open. The assistant runs on your computer and talks to NavQL there; nothing goes through us. What it reads from NavQL becomes part of your conversation with it, and <strong>the assistant sends that to its provider</strong> (Anthropic for Claude Code, OpenAI for Codex, or another one you set up in it).</p>
+    <p>For each connection you choose:</p>
+    <ul>
+      <li><strong>Off</strong> (the default) — nothing; the assistant is not told that the connection exists.</li>
+      <li><strong>Structure only</strong> — the connection's name, project, environment tag and engine, the names of the databases you allow, and their tables and views: names, columns, types, default values, comments, enum values, keys and indexes. No rows.</li>
+      <li><strong>Structure and data</strong> — all of the above, the text of views, and the results of the read-only queries the assistant writes, up to 200 rows each. Before any row is read you review the columns of that database and hide the ones you want. In connections tagged production, or if you ask for it, you approve queries first: one at a time, or for 15 minutes.</li>
+    </ul>
+    <p>The assistant never receives the host, user or password from NavQL. The names of hidden columns can be seen, but queries that use them are refused, and when NavQL cannot tell whether a view or function would show one, it asks you. This check reduces the risk but is not a guarantee: free text and JSON columns can hold anything, columns added after your review are readable until you hide them, and the text of a view, a default value or a comment can contain information of yours. For critical data, use a database user without access to it.</p>
+    <p>NavQL keeps a list of the assistants' last 500 queries on your computer, with the text of each query but not its results. You can clear it at any time. What the provider does with the conversation is covered by your agreement with it and its privacy policy: <a href="https://www.anthropic.com/legal/privacy">Anthropic</a> or <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>.</p>
 
     <h2 id="site">This website</h2>
     <p>This site has no cookies, no ads and no analytics. It is hosted by GitHub Pages, which may log visits as described in GitHub's privacy statement. To show the latest version, the page reads public release data from the GitHub API, and it loads its fonts from Google Fonts. If you agree to the terms before downloading, your browser remembers that choice locally; it is never sent anywhere.</p>
