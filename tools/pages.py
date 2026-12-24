@@ -301,7 +301,7 @@ DATABASES = [
              'A batched read is stopped by its cursor, with <code>killCursors</code>',
              'Export a page or a whole collection to CSV or JSON',
              'SSH tunnel and TLS',
-             'Optional AI assistant that writes queries from the collection structure, never from your documents',
+             'Optional AI assistant that writes queries from the collection structure',
          ],
          notyet=['Visual query builder and diagram (SQL databases only)', 'Restoring a backup from inside the app'],
          faq=[('Is NavQL a free alternative to MongoDB Compass?',
@@ -1154,8 +1154,8 @@ def update_index():
 def sitemap():
     urls = ['/'] + [f'/{d["slug"]}/' for d in DATABASES] + ['/alternatives/'] + [f'/alternatives/{a["slug"]}/' for a in ALTS]
     lines = [f'  <url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>' for u in urls]
-    lines += [f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-11-14</lastmod></url>',
-              f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-11-14</lastmod></url>']
+    lines += [f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-24</lastmod></url>',
+              f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-12-24</lastmod></url>']
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + '\n'.join(lines) + '\n</urlset>\n')
 
