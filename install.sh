@@ -39,8 +39,8 @@ fetch() { # fetch URL [FILE]: prints to stdout, or saves to FILE
   fi
 }
 
-# NavQL's Apple team: the signature every NavQL.app carries. Change it with the signing certificate.
-MAC_TEAM=4QWYXQML56
+# NavQL's Apple teams, one of which signs every NavQL.app: the current one, and the one up to 0.9.9.
+MAC_TEAMS="F4K8RYBJL4 4QWYXQML56"
 
 mac_app_path() { # where NavQL.app is installed, or where it goes
   for d in /Applications "$HOME/Applications"; do
@@ -80,7 +80,10 @@ install_mac() {
   [ -d "$new" ] || fail "the download has no NavQL.app: nothing was installed"
   codesign --verify --deep --strict "$new" 2>/dev/null || fail "NavQL.app's code signature is not valid: nothing was installed"
   team=$(codesign -dv "$new" 2>&1 | sed -n 's/^TeamIdentifier=//p')
-  [ "$team" = "$MAC_TEAM" ] || fail "NavQL.app is not signed by NavQL (team ${team:-none}): nothing was installed"
+  case " $MAC_TEAMS " in
+    *" ${team:-none} "*) ;;
+    *) fail "NavQL.app is not signed by NavQL (team ${team:-none}): nothing was installed" ;;
+  esac
 
   app=$(mac_app_path)
   if pgrep -xq NavQL; then
