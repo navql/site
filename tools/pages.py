@@ -92,10 +92,10 @@ def activity_pg(name='PostgreSQL'):
 
 
 def backup_pg():
-    return ('Backups with pg_dump',
-            'Back up a whole database in one click with <code>pg_dump --format=custom</code>. It runs in the '
-            'background, streams straight to a file, works through the SSH tunnel and shows progress. Restore with '
-            '<code>pg_restore</code>.')
+    return ('Backup and restore, nothing to install',
+            'Back up the whole database or only the tables you pick, and restore it from the app. NavQL brings '
+            'PostgreSQL\'s own <code>pg_dump</code> and <code>pg_restore</code>; they run in the background, also through '
+            'the SSH tunnel, and write the standard custom format.')
 
 
 # The work after SELECT: managing the database, not only reading it. Used on the home page
@@ -107,9 +107,10 @@ DEPTH = [
     ('pg_stat_statements · performance_schema', 'Top queries and health',
      'The statements that took the most time, from the server\'s own statistics. Health checks point at unused '
      'indexes, full scans and dead rows, with a suggested fix that never runs on its own.'),
-    ('pg_dump · mysqldump · mongodump', 'Backups in one click',
-     'The official dump tool runs in the background, streams straight to a file, works through the SSH tunnel and '
-     'shows progress. Back up the whole database or only the tables you pick. SQLite uses its own online backup.'),
+    ('.dump · .sql.gz · .archive.gz', 'Backup and restore, nothing to install',
+     'Back up the whole database or only the tables you pick, and restore it from the app, on PostgreSQL, MySQL, '
+     'MariaDB, SQL Server, MongoDB and SQLite. It runs in the background, works through the SSH tunnel and shows '
+     'progress. The files are standard: the database\'s own tools restore them too.'),
     ('ALTER TABLE', 'Edit the structure',
      'Change columns in place in the Structure view. NavQL shows the <code>ALTER TABLE</code> it will run and '
      'applies it only when you confirm.'),
@@ -134,11 +135,11 @@ DEPTH = [
 DATABASES = [
     dict(slug='postgresql-client', name='PostgreSQL', kind='core', shot='table',
          title='PostgreSQL client for Mac, Windows and Linux — NavQL',
-         desc='Free PostgreSQL client for Mac, Windows and Linux: edit rows with one commit, follow foreign keys, watch sessions and top queries, back up with pg_dump.',
+         desc='Free PostgreSQL client for Mac, Windows and Linux: edit rows with one commit, follow foreign keys, watch sessions and top queries, back up and restore.',
          h1='A free PostgreSQL client that <span class="hl">follows the data.</span>',
          lead='Browse and edit tables, follow foreign keys to the rows they point to, watch what the server is doing '
               'and back it up, all in one desktop app.',
-         facts=[('PostgreSQL', 'and compatible servers'), ('pg_dump backups', 'custom format, in the background'),
+         facts=[('PostgreSQL', 'and compatible servers'), ('Backup and restore', 'nothing to install'),
                 ('READ ONLY', 'transactions for read-only'), ('Free', 'macOS · Windows · Linux')],
          cards=[SQL_GRID, RELATED, activity_pg(), backup_pg(), BUILDER, READONLY_TX('PostgreSQL')],
          details=[
@@ -151,14 +152,14 @@ DATABASES = [
              'Filters on any column (=, contains, IN, BETWEEN, IS NULL…) or a free <code>WHERE</code>',
              'Database diagram from the foreign keys, exported as PNG or SVG',
          ],
-         notyet=['Restoring a backup from inside the app (use <code>pg_restore</code>)', 'A visual EXPLAIN plan'],
+         notyet=['A visual EXPLAIN plan'],
          faq=[('Is NavQL a free alternative to pgAdmin?',
                'Yes. NavQL is free for personal and commercial work. Unlike pgAdmin it also opens MySQL, SQL Server, '
                'MongoDB, Redis and SQLite in the same app. pgAdmin is PostgreSQL only and has more server administration '
-               'screens, such as roles and restore.'),
+               'screens, such as roles.'),
               ('Which PostgreSQL versions does NavQL work with?',
-               'NavQL talks to PostgreSQL with the standard pg driver, so current releases work. For backups the app '
-               'uses the newest pg_dump it finds on your computer, which must be the same version as the server or newer.'),
+               'NavQL talks to PostgreSQL with the standard pg driver, so current releases work. For backups it '
+               'brings pg_dump 19, and uses the one on your computer only when that is newer.'),
               ('Does NavQL work with Supabase, Neon, TimescaleDB and CockroachDB?',
                'Yes. They speak the PostgreSQL protocol and appear in the connection form with their own name and icon. '
                'Each has its own page on this site with the details.'),
@@ -167,19 +168,19 @@ DATABASES = [
                'If the extension is not enabled, the screen explains how to turn it on.')]),
     dict(slug='mysql-client', name='MySQL', kind='core', shot='query',
          title='MySQL client for Mac, Windows and Linux — NavQL',
-         desc='Free MySQL client for Mac, Windows and Linux: fast grid, SQL autocomplete, visual query builder, top queries with rows examined and mysqldump backups.',
+         desc='Free MySQL client for Mac, Windows and Linux: fast grid, SQL autocomplete, visual query builder, top queries with rows examined, backup and restore.',
          h1='A free MySQL client, <span class="hl">fast and careful.</span>',
          lead='Query, browse and edit MySQL in a native-feeling desktop app, see which statements read too many rows, '
               'and take a consistent backup without leaving it.',
-         facts=[('MySQL', 'plus MariaDB and TiDB'), ('mysqldump backups', '--single-transaction, gzip'),
+         facts=[('MySQL', 'plus MariaDB and TiDB'), ('Backup and restore', 'nothing to install'),
                 ('Rows examined', 'per statement'), ('Free', 'macOS · Windows · Linux')],
          cards=[SQL_GRID, EDITOR,
                 ('Top queries, with rows examined',
                  'From <code>performance_schema</code>: total time, calls, mean, max, rows and <strong>rows examined</strong>, '
                  'shown in orange when a statement reads hundreds of rows for each one it returns, a sign of a missing index.'),
-                ('Backups with mysqldump',
-                 'One click runs <code>mysqldump --single-transaction --quick</code> in the background and writes a '
-                 '<code>.sql.gz</code>, through the SSH tunnel if the connection uses one.'),
+                ('Backup and restore, nothing to install',
+                 'NavQL writes the <code>.sql.gz</code> itself from one consistent snapshot of the InnoDB tables, with views, routines, '
+                 'triggers and events, also through the SSH tunnel. Restore it from the app, or with the <code>mysql</code> client.'),
                 RELATED, READONLY_TX('MySQL')],
          details=[
              'Sessions with <code>KILL QUERY</code> to cancel a statement and <code>KILL</code> to end a connection',
@@ -191,7 +192,7 @@ DATABASES = [
              'Visual query builder with foreign-key joins, aggregates and <code>HAVING</code>',
              'Database diagram, export to CSV, JSON and SQL, CSV import',
          ],
-         notyet=['Restoring a backup from inside the app (use the <code>mysql</code> client)', 'A visual EXPLAIN plan'],
+         notyet=['A visual EXPLAIN plan'],
          faq=[('Is NavQL a free alternative to MySQL Workbench?',
                'NavQL is free and covers daily work with MySQL: browsing, editing, queries, structure, monitoring and '
                'backups. It does not do data modeling or server provisioning like MySQL Workbench.'),
@@ -203,18 +204,18 @@ DATABASES = [
                'Yes, both have their own page. MariaDB uses the same features as MySQL; TiDB adds statements_summary for top queries.')]),
     dict(slug='mariadb-client', name='MariaDB', kind='core', shot='structure',
          title='MariaDB client for Mac, Windows and Linux — NavQL',
-         desc='Free MariaDB client for Mac, Windows and Linux: grid with pending changes, ALTER TABLE in place, server activity, health checks and mysqldump backups.',
+         desc='Free MariaDB client for Mac, Windows and Linux: grid with pending changes, ALTER TABLE in place, server activity, health checks, backup and restore.',
          h1='A free MariaDB client <span class="hl">for everyday work.</span>',
          lead='Open MariaDB next to your other databases, edit data and structure safely, and see how the server is doing.',
-         facts=[('MariaDB', 'its own entry in the form'), ('mysqldump backups', '.sql.gz in the background'),
+         facts=[('MariaDB', 'its own entry in the form'), ('Backup and restore', 'nothing to install'),
                 ('ALTER TABLE', 'edit columns in place'), ('Free', 'macOS · Windows · Linux')],
          cards=[SQL_GRID, ALTER,
                 ('Activity and health',
                  'Sessions with their queries and locks, <code>KILL QUERY</code> and <code>KILL</code>, top queries with rows '
                  'examined, and a health check for unused indexes, full scans and space to reclaim with <code>OPTIMIZE TABLE</code>.'),
-                ('Backups with mysqldump',
-                 'One click runs <code>mysqldump --single-transaction --quick</code> in the background and gives you a '
-                 'compressed <code>.sql.gz</code> to download.'),
+                ('Backup and restore, nothing to install',
+                 'NavQL writes a compressed <code>.sql.gz</code> itself, from one consistent snapshot of the InnoDB tables, with sequences, '
+                 'views, routines, triggers and events. Restore it from the app, or with the <code>mariadb</code> client.'),
                 RELATED, BUILDER],
          details=[
              '<strong>Settings</strong> from <code>SYSTEM_VARIABLES</code>, with defaults and whether a change needs a restart',
@@ -225,15 +226,15 @@ DATABASES = [
              'Database diagram, CSV/JSON/SQL export and CSV import',
              'SSH tunnel, SSL, Safe mode (confirms writes with a SQL preview)',
          ],
-         notyet=['Restoring a backup from inside the app', 'Creating a table from a form'],
+         notyet=['Creating a table from a form'],
          faq=[('Is MariaDB handled differently from MySQL?',
                'NavQL knows when it is talking to MariaDB: ALTER TABLE statements and server settings use MariaDB\'s own '
                'syntax and tables. Everything else works the same as with MySQL.'),
               ('Is NavQL free for work?',
                'Yes, free for personal and commercial work, on any number of your own computers. It is not open source.'),
               ('Can I back up a large MariaDB database?',
-               'Yes. The dump is written straight to a file, never held in memory, so the size of the database does not matter. '
-               'mysqldump must be installed on your computer.')]),
+               'Yes. The backup is written straight to a file, never held in memory, and runs in the background. '
+               'Nothing else has to be installed on your computer.')]),
     dict(slug='sql-server-client', name='SQL Server', kind='core', shot='diagram',
          title='SQL Server client for Mac, Windows and Linux — NavQL',
          desc='Free SQL Server client for Mac, Windows and Linux: edit tables, follow foreign keys, see sessions, top queries and the indexes the optimizer wants.',
@@ -249,6 +250,9 @@ DATABASES = [
                 ('Health for SQL Server',
                  'Lists the indexes the optimizer asked for, heap tables, unused and duplicate indexes and tables without a '
                  'primary key, each with the suggested <code>CREATE INDEX</code> or other command, which never runs on its own.'),
+                ('Backup and restore, nothing to install',
+                 'A backup is a compressed T-SQL script with tables, rows, indexes, views, functions, procedures and triggers. '
+                 'A restore goes in whole or not at all, and never over objects that are already there.'),
                 ALTER, DIAGRAM],
          details=[
              'Quick <code>SELECT TOP 100</code> for any table from the sidebar',
@@ -259,22 +263,23 @@ DATABASES = [
              'SQL editor with autocomplete, several result tabs, saved queries and history',
              'SSH tunnel and SSL; read-only connections accept only reading statements',
          ],
-         notyet=['Backups (use your usual SQL Server tools for now)', 'Cancelling a single query from the Activity tab: on SQL Server you end the session'],
+         notyet=['Users, permissions and encrypted procedures in a backup; the app names the procedures it leaves out', 'Cancelling a single query from the Activity tab: on SQL Server you end the session'],
          faq=[('Can I use SQL Server on a Mac with NavQL?',
                'Yes. NavQL runs natively on macOS (Apple Silicon and Intel) and connects to SQL Server over the network, so you do not need '
                'Windows or a virtual machine to browse and query it.'),
               ('Does NavQL back up SQL Server?',
-               'Not yet. Backups cover PostgreSQL, MySQL, MariaDB, MongoDB and SQLite.'),
+               'Yes, from SQL Server 2017 to 2025, the whole database or only the tables you pick, and it restores them too. The file is '
+               'a T-SQL script (.sql.gz) that sqlcmd also runs, not a .bak. Users and permissions are not in it.'),
               ('Is NavQL a replacement for SQL Server Management Studio?',
                'For browsing, editing, queries and monitoring, often yes, and it runs on macOS and Linux too. SSMS still has far more '
                'administration features, such as Agent jobs and security management.')]),
     dict(slug='mongodb-client', name='MongoDB', kind='core', shot='connections',
          title='MongoDB GUI client for Mac, Windows and Linux — NavQL',
-         desc='Free MongoDB GUI for Mac, Windows and Linux: collections in a grid, shell syntax queries, current operations, the profiler and mongodump backups.',
+         desc='Free MongoDB GUI for Mac, Windows and Linux: collections in a grid, shell syntax queries, current operations, the profiler, backup and restore.',
          h1='A MongoDB GUI <span class="hl">next to your SQL.</span>',
          lead='Browse collections, query with the shell syntax you already know, see what the server is running and back '
               'it up, in the same app as your SQL databases.',
-         facts=[('Shell syntax', 'find, aggregate, updateMany…'), ('mongodump backups', 'archive, gzip'),
+         facts=[('Shell syntax', 'find, aggregate, updateMany…'), ('Backup and restore', 'nothing to install'),
                 ('Profiler', 'grouped by query shape'), ('Free', 'macOS · Windows · Linux')],
          cards=[('Shell syntax in the editor',
                  '<code>db.coll.find({...}, proj).sort().limit()</code>, <code>aggregate</code>, <code>insertMany</code>, '
@@ -289,9 +294,9 @@ DATABASES = [
                 ('Profiler',
                  'Reads <code>system.profile</code> of the current database, grouped by query shape, with documents examined '
                  'against documents returned. If the profiler is off, the screen shows how to turn it on.'),
-                ('Backups with mongodump',
-                 'One click runs <code>mongodump --archive --gzip</code> in the background; restore with '
-                 '<code>mongorestore</code>.'),
+                ('Backup and restore, nothing to install',
+                 'NavQL writes mongodump\'s own archive format itself, with indexes, views and time series. Restore it from the '
+                 'app, or with <code>mongorestore --gzip --archive</code>.'),
                 ('Read only for MongoDB',
                  'On a read-only connection the shell exposes only reading methods, and <code>aggregate</code> without '
                  '<code>$out</code> or <code>$merge</code>.')],
@@ -303,7 +308,7 @@ DATABASES = [
              'SSH tunnel and TLS',
              'Optional AI assistant that writes queries from the collection structure',
          ],
-         notyet=['Visual query builder and diagram (SQL databases only)', 'Restoring a backup from inside the app'],
+         notyet=['Visual query builder and diagram (SQL databases only)'],
          faq=[('Is NavQL a free alternative to MongoDB Compass?',
                'NavQL is free and covers browsing, querying with shell syntax, editing, monitoring and backups. Compass has '
                'schema analysis and a visual aggregation builder that NavQL does not have; NavQL also opens your SQL databases and Redis.'),
@@ -361,7 +366,7 @@ DATABASES = [
          cards=[SQL_GRID, ALTER, DIAGRAM, RELATED, BUILDER,
                 ('Online backup',
                  'Back up a SQLite database with SQLite\'s own online backup, safe while the file is in use. The result is a '
-                 'plain <code>.sqlite</code> file.')],
+                 'plain <code>.sqlite</code> file, and the app restores it too.')],
          details=[
              'DDL read from <code>sqlite_master</code>',
              'Read-only connections use SQLite\'s own <code>readonly</code> check on every statement',
@@ -379,12 +384,12 @@ DATABASES = [
     # Compatible servers
     dict(slug='supabase-client', name='Supabase', kind='compat', proto='PostgreSQL', shot='query',
          title='Supabase database client for Mac, Windows and Linux — NavQL',
-         desc='Open your Supabase Postgres in a free desktop client: paste the connection string, edit tables, see top queries and back up with pg_dump.',
+         desc='Open your Supabase Postgres in a free desktop client: paste the connection string, edit tables, see top queries, back up and restore.',
          h1='Your Supabase database, <span class="hl">in a desktop client.</span>',
          lead='Supabase gives you a real PostgreSQL database. NavQL opens it with the tools you would want on any Postgres: '
               'grid editing, related rows, query builder, activity and backups.',
          facts=[('*.supabase.co', 'recognized from the URL'), ('pg_stat_statements', 'found in "extensions"'),
-                ('pg_dump backups', 'custom format'), ('Free', 'macOS · Windows · Linux')],
+                ('Backup and restore', 'nothing to install'), ('Free', 'macOS · Windows · Linux')],
          cards=[('Paste the connection string',
                  'Import the URL from your project\'s settings and NavQL recognizes the <code>*.supabase.co</code> host, shows '
                  'Supabase with its own name and icon, and fills in the form.'),
@@ -406,7 +411,7 @@ DATABASES = [
               ('Is it safe to browse my production Supabase database?',
                'Mark the connection Read only: NavQL then accepts only reading statements and runs them in a READ ONLY transaction.'),
               ('Can I back up a Supabase database?',
-               'Yes. NavQL runs pg_dump against it; you need a pg_dump at least as new as the Postgres version of your project.')]),
+               'Yes. NavQL brings pg_dump and runs it against your project; there is nothing to install.')]),
     dict(slug='neon-client', name='Neon', kind='compat', proto='PostgreSQL', shot='table',
          title='Neon Postgres client for Mac, Windows and Linux — NavQL',
          desc='Open Neon serverless Postgres in a free desktop client: paste the connection string, edit tables, follow foreign keys, see top queries, back up.',
@@ -414,7 +419,7 @@ DATABASES = [
          lead='Paste your Neon connection string and work with every branch the way you work with any PostgreSQL: '
               'grid, queries, structure, activity and backups.',
          facts=[('*.neon.tech', 'recognized from the URL'), ('PostgreSQL', 'every NavQL feature'),
-                ('pg_dump backups', 'in the background'), ('Free', 'macOS · Windows · Linux')],
+                ('Backup and restore', 'nothing to install'), ('Free', 'macOS · Windows · Linux')],
          cards=[('Paste the connection string',
                  'NavQL recognizes the <code>*.neon.tech</code> host when you import the URL, and shows Neon with its own name and icon.'),
                 ('One connection per branch',
@@ -432,7 +437,7 @@ DATABASES = [
          faq=[('How do I connect NavQL to Neon?',
                'Copy the connection string from the Neon console and paste it into "Import from URL" in NavQL.'),
               ('Can I back up a Neon branch?',
-               'Yes, with pg_dump from NavQL. Use a pg_dump at least as new as the branch\'s Postgres version.')]),
+               'Yes. NavQL brings pg_dump and runs it against the branch you connect to; there is nothing to install.')]),
     dict(slug='cockroachdb-client', name='CockroachDB', kind='compat', proto='PostgreSQL', shot='diagram-focus',
          title='CockroachDB client for Mac, Windows and Linux — NavQL',
          desc='Free CockroachDB client for Mac, Windows and Linux: detects the cluster version, cancels with CANCEL QUERIES and lists cluster settings.',
@@ -459,7 +464,7 @@ DATABASES = [
              'SSH tunnel and SSL, with colors and tags per connection',
              'Export to CSV, JSON or SQL',
          ],
-         notyet=['Backups (pg_dump does not support CockroachDB; use CockroachDB\'s BACKUP)'],
+         notyet=['Backups (use CockroachDB\'s own BACKUP)'],
          faq=[('Does NavQL support CockroachDB Cloud?',
                'Yes. Paste the connection string; NavQL recognizes *.cockroachlabs.cloud and uses SSL.'),
               ('Why does NavQL not back up CockroachDB?',
@@ -469,12 +474,12 @@ DATABASES = [
                'differs, such as cancelling queries, NavQL uses its own commands.')]),
     dict(slug='timescaledb-client', name='TimescaleDB', kind='compat', proto='PostgreSQL', shot='query',
          title='TimescaleDB client for Mac, Windows and Linux — NavQL',
-         desc='Free TimescaleDB client for Mac, Windows and Linux: shows the TimescaleDB version, clean autocomplete and every PostgreSQL tool, pg_dump included.',
+         desc='Free TimescaleDB client for Mac, Windows and Linux: shows the TimescaleDB version, clean autocomplete and every PostgreSQL tool, backups included.',
          h1='TimescaleDB with <span class="hl">every Postgres tool.</span>',
          lead='TimescaleDB is PostgreSQL with time-series superpowers. NavQL recognizes the extension and gives you the full '
               'PostgreSQL toolset on top.',
          facts=[('PostgreSQL 16 · TimescaleDB 2.31', 'in the status bar'), ('Clean autocomplete', 'no _timescaledb_*'),
-                ('pg_dump backups', 'custom format'), ('Free', 'macOS · Windows · Linux')],
+                ('Backup and restore', 'nothing to install'), ('Free', 'macOS · Windows · Linux')],
          cards=[('Detected in the status bar',
                  'NavQL shows both versions, such as <code>PostgreSQL 16 · TimescaleDB 2.31</code>, so you know what you are '
                  'connected to.'),
@@ -492,7 +497,7 @@ DATABASES = [
          faq=[('Does NavQL work with Timescale Cloud?',
                'Yes. It is PostgreSQL with the TimescaleDB extension; paste the connection string and NavQL connects with SSL.'),
               ('Can I back up a TimescaleDB database?',
-               'Yes, with pg_dump. Follow Timescale\'s own guidance for restoring, which needs the extension installed first.')]),
+               'Yes, with the pg_dump that NavQL brings. Follow Timescale\'s own guidance for restoring, which needs the extension installed first.')]),
     dict(slug='tidb-client', name='TiDB', kind='compat', proto='MySQL', shot='structure',
          title='TiDB client for Mac, Windows and Linux — NavQL',
          desc='Free TiDB client for Mac, Windows and Linux: top queries from statements_summary with rows examined, safe read-only mode and TiDB settings.',
@@ -522,7 +527,7 @@ DATABASES = [
          faq=[('Does NavQL work with TiDB Cloud Serverless?',
                'Yes. Paste the connection string; NavQL recognizes *.tidbcloud.com and connects with SSL.'),
               ('Why are TiDB backups not available?',
-               'NavQL\'s backups use mysqldump, which is not the recommended tool for TiDB. Use BR or Dumpling.')]),
+               'NavQL backs up MySQL and MariaDB in a way that does not fit TiDB. Use TiDB\'s own tools, BR or Dumpling.')]),
     dict(slug='valkey-client', name='Valkey', kind='compat', proto='Redis', shot='redis',
          title='Valkey GUI client for Mac, Windows and Linux — NavQL',
          desc='Free Valkey GUI for Mac, Windows and Linux: keys grouped by prefix, editable values, memory and hit rate, clients and the slow log.',
@@ -595,9 +600,9 @@ ALTS = [
                ('Related rows as a tree', 'Yes, following foreign keys in both directions', 'Not listed on its website'),
                ('Visual query builder', 'Yes', 'Not listed on its website'),
                ('Server activity, top queries, health', 'Yes, in an Activity tab', 'Not listed on its website'),
-               ('Backups', 'pg_dump, mysqldump, mongodump, SQLite online backup; restore with the database\'s own tool', 'Scheduled backup and restore (per its website)'),
+               ('Backups', 'Backup and restore from the app: PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB and SQLite; nothing to install', 'Scheduled backup and restore (per its website)'),
                ('Databases', 'PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, MongoDB, Redis and compatible servers', 'A longer list, including Oracle, ClickHouse, DuckDB, Cassandra, Snowflake and CockroachDB')],
-         them=['You want an app for iPhone and iPad as well', 'You need a database NavQL does not support yet, such as Oracle or ClickHouse', 'You want scheduled backups and restore from the app', 'You prefer a fully native app on each platform'],
+         them=['You want an app for iPhone and iPad as well', 'You need a database NavQL does not support yet, such as Oracle or ClickHouse', 'You want scheduled backups', 'You prefer a fully native app on each platform'],
          us=['You want every feature without a license or trial limits', 'You often follow data across foreign keys and want the whole tree of related rows', 'You want to see sessions, top queries and health checks without another tool'],
          faq=[('Is NavQL a TablePlus clone?',
                'NavQL was inspired by TablePlus and follows a similar workflow (connections, grid, pending changes, ⌘S to commit), '
@@ -631,7 +636,7 @@ ALTS = [
                ('Related rows as a tree', 'Yes, following foreign keys in both directions', 'Navigation between related tables; a tree of related rows is not listed'),
                ('Visual query builder', 'Yes', 'Not listed on its website'),
                ('Sessions, top queries and health', 'Yes, in an Activity tab', 'Not listed on its website'),
-               ('One-click backups', 'pg_dump, mysqldump, mongodump, SQLite', 'Not listed (it lists data export and import)'),
+               ('Backup and restore', 'PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB and SQLite; nothing to install', 'Not listed (it lists data export and import)'),
                ('Databases', 'PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, MongoDB, Redis and compatible servers', 'A longer list, see its website')],
          them=['You write a lot of SQL and want IDE-level analysis and refactoring', 'You already use other JetBrains IDEs', 'You need a database NavQL does not support'],
          us=['You want a client that is free for commercial work too', 'You spend more time reading and following data than writing long SQL', 'You want to see what the server is doing and back it up from the same app'],
@@ -646,7 +651,7 @@ ALTS = [
                ('TimescaleDB, Valkey, Dragonfly by name', 'Yes', 'Not listed on its website'),
                ('Related rows as a tree', 'Yes', 'Not listed on its website'),
                ('Sessions, top queries and health', 'Yes, in an Activity tab', 'Not listed on its website'),
-               ('Backups', 'pg_dump, mysqldump, mongodump, SQLite online backup', 'Backup and restore in the paid editions (per its pricing page)'),
+               ('Backups', 'Backup and restore: PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB and SQLite; nothing to install', 'Backup and restore in the paid editions (per its pricing page)'),
                ('Free edition limits', 'None', 'Community edition: at most 2 filters per table; JSON sidebar, MongoDB and editing query results are paid (per its pricing page)')],
          them=['You want an open-source tool', 'You need Oracle, ClickHouse, DuckDB, Snowflake or another database NavQL does not support', 'You want cloud workspaces to share connections with a team'],
          us=['You want every feature free, without a paid tier', 'You want the tree of related rows and the server Activity tab', 'You use Redis, Valkey or Dragonfly next to SQL'],
@@ -663,11 +668,11 @@ ALTS = [
                ('Related rows as a tree', 'Yes, following foreign keys in both directions', 'Not listed on its website'),
                ('Top queries from pg_stat_statements', 'Yes, in the Activity tab', 'Not listed on its website'),
                ('Health checks with suggested fixes', 'Yes (unused indexes, dead rows, wraparound…)', 'Not listed on its website'),
-               ('Backup and restore', 'Backup with pg_dump; restore with pg_restore yourself', 'Backup, restore, vacuum and analyze from the interface')],
-         them=['You administer PostgreSQL servers: roles, restore and server objects', 'You want a web interface that a team reaches in the browser', 'You want an open-source tool'],
+               ('Backup and restore', 'Yes, with the pg_dump and pg_restore it brings', 'Backup, restore, vacuum and analyze from the interface')],
+         them=['You administer PostgreSQL servers: roles and server objects', 'You want a web interface that a team reaches in the browser', 'You want an open-source tool'],
          us=['You also use MySQL, SQL Server, MongoDB or Redis and want one app', 'You want pending changes with a SQL preview and one transactional commit', 'You want top queries and health checks without writing the SQL yourself'],
          faq=[('Can NavQL replace pgAdmin?',
-               'For browsing, editing, queries, monitoring and backups, often yes. For administering roles, restoring and other '
+               'For browsing, editing, queries, monitoring and backups, often yes. For administering roles and other '
                'server objects, pgAdmin does more.')]),
     dict(slug='navicat', name='Navicat', site='https://www.navicat.com/', shot='diagram',
          desc='NavQL vs Navicat, honestly: Navicat is a commercial suite; NavQL is a free client with related rows, server monitoring built in and backups.',
@@ -694,7 +699,7 @@ ALTS = [
                ('Cancel a running query or end a session', 'Yes: pg_cancel_backend / pg_terminate_backend, KILL QUERY / KILL, CANCEL QUERIES on CockroachDB', '“Cancel a running query” is on its roadmap under Deeper Database Management, at 0%'),
                ('Top queries from server statistics', 'Yes: pg_stat_statements, performance_schema, TiDB statements_summary, SQL Server plan cache', 'Not listed on its website (it lists a history of the queries you ran)'),
                ('Health checks', 'Unused and duplicate indexes, full scans, dead rows, XID wraparound…, with the suggested command', 'Not listed on its website; index creation and maintenance (VACUUM, ANALYZE, REINDEX) are on its roadmap at 0%'),
-               ('Backups', 'pg_dump, mysqldump, mongodump, SQLite online backup; the whole database or chosen tables, in the background, through the SSH tunnel', 'Not listed on its website (it lists CSV and JSON export)'),
+               ('Backups', 'Backup and restore of the whole database or chosen tables, in the background, also through the SSH tunnel', 'Not listed on its website (it lists CSV and JSON export)'),
                ('Edit the structure', 'Edit columns in place, applied as ALTER TABLE after you see the statement', 'Schema editing is listed as done on its roadmap'),
                ('Truncate', 'Truncate and truncate cascade, which lists every referencing table first', 'Truncate is listed; a cascade is not'),
                ('Related rows', 'A tree of related rows in both directions, as many levels deep as you need', 'Its inspector shows a row’s relationships; a tree of related rows is not listed'),
@@ -706,14 +711,14 @@ ALTS = [
                ('Dashboards and workflows', 'No', 'Yes'),
                ('AI providers', 'Anthropic, OpenAI, Google Gemini, OpenRouter, Ollama (your own key)', 'OpenAI, Anthropic, Google, Ollama, OpenRouter')],
          them=['You use ClickHouse, DynamoDB or Turso', 'You want dashboards and workflows built from queries', 'You want a web workspace for a team'],
-         us=['You want to see sessions and locks and cancel a query today', 'You want top queries and health checks from the server\'s own statistics', 'You want one-click backups with pg_dump, mysqldump or mongodump', 'You want real read-only connections and truncate cascade', 'You use CockroachDB, TimescaleDB, TiDB, Valkey or Dragonfly', 'You want more than 2 connections and 3 tabs without paying'],
+         us=['You want to see sessions and locks and cancel a query today', 'You want top queries and health checks from the server\'s own statistics', 'You want to back up and restore from the app, with nothing to install', 'You want real read-only connections and truncate cascade', 'You use CockroachDB, TimescaleDB, TiDB, Valkey or Dragonfly', 'You want more than 2 connections and 3 tabs without paying'],
          faq=[('Is DB Pro free?',
                'It has a free plan with limits (2 connections, 3 open tabs, 5 saved queries, 1 device) and paid plans. NavQL is free without those limits.'),
               ('Can NavQL cancel a running query?',
                'Yes. From the editor, or from the Activity tab, where every session on the server is listed with its query. You can also end a session. On DB Pro, cancelling a running query is on its roadmap.'),
               ('Can NavQL back up a database?',
-               'Yes, in one click, of the whole database or only the tables you pick: PostgreSQL with pg_dump, MySQL and MariaDB with mysqldump, MongoDB with mongodump and SQLite with its online backup. '
-               'Restore with the database\'s own tool. SQL Server, Redis, CockroachDB and TiDB backups are not available yet.')]),
+               'Yes, the whole database or only the tables you pick, on PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB and SQLite, and it restores them too. '
+               'There is nothing else to install. Redis and compatible servers, CockroachDB and TiDB have no backups in NavQL.')]),
 ]
 
 # ---------------------------------------------------------------------------------------------
@@ -1068,9 +1073,9 @@ NAVQL_EDGE = [
      'Sessions with their queries and locks, who blocks whom, cancel or end a session, top queries from the server\'s own '
      'statistics, health checks with suggested fixes and server settings, on PostgreSQL, MySQL, MariaDB, SQL Server, '
      'MongoDB, Redis and compatible servers.'),
-    ('Backups in one click',
-     'pg_dump, mysqldump and mongodump run in the background, stream straight to a file and work through the SSH tunnel. '
-     'SQLite uses its own online backup.'),
+    ('Backup and restore, nothing to install',
+     'The whole database or only the tables you pick, on PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB and SQLite, in the '
+     'background and through the SSH tunnel.'),
     BUILDER,
     ('Read only that really is',
      'Read-only connections accept only reading statements. On PostgreSQL and MySQL they also run inside a '
@@ -1141,13 +1146,17 @@ def write(rel, content):
     p.write_text(content)
 
 
+# The home page's first card, which the DB Pro comparison does not have.
+HOME_CARD = ('<article class="depth-card"><p class="tag"><code>PREPARE · sp_describe_first_result_set</code></p><h3>The database checks your SQL as you type</h3><p>Each statement goes to the database to be analyzed, never run, and what it rejects is underlined with its own message: a column that does not exist, a misspelled table, a syntax error. Suggestions follow where the cursor is, with find and replace, F2 rename and VS Code\'s keys.</p></article>')
+
+
 def update_index():
     """The home page keeps its own CSS; only its footer and the database strip links come from here."""
     p = ROOT / 'index.html'
     s = p.read_text()
     s = re.sub(r'<footer[\s\S]*?</footer>\n', lambda _: footer_html(), s, count=1)
     s = re.sub(r'(<!-- depth -->)[\s\S]*?(<!-- /depth -->)',
-               lambda m: m.group(1) + depth_cards().replace('card depth', 'depth-card') + m.group(2), s, count=1)
+               lambda m: m.group(1) + HOME_CARD + depth_cards().replace('card depth', 'depth-card') + m.group(2), s, count=1)
     p.write_text(s)
 
 
